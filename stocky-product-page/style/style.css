@@ -1,0 +1,440 @@
+/* ================== Global Variables ================== */
+:root {
+    --stockx-green: #0a7f42;
+    --stockx-grey: #f5f5f5;
+    --stockx-dark: #111;
+    --stockx-light: #fff;
+    --stockx-border: #e0e0e0;
+    --stockx-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* ================== Reset / Base ================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background-color: var(--stockx-light);
+    color: var(--stockx-dark);
+    line-height: 1.4;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+/* ================== Header ================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--stockx-border);
+    background-color: var(--stockx-light);
+}
+
+.header .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--stockx-dark);
+}
+
+.header .logo span {
+    color: var(--stockx-green);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav .nav-link {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--stockx-dark);
+    transition: 0.2s ease;
+}
+
+.nav .nav-link:hover {
+    color: var(--stockx-green);
+}
+
+/* ================== Product Page ================== */
+.product-page {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-image img {
+    width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--stockx-shadow);
+}
+
+.product-info {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.product-brand {
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--stockx-dark);
+}
+
+.product-name {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.product-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--stockx-green);
+}
+
+/* ================== Size Selector ================== */
+.size-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.size-selector label {
+    font-weight: bold;
+}
+
+.size-selector select {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--stockx-border);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.size-selector select:focus {
+    outline: none;
+    border-color: var(--stockx-green);
+    box-shadow: 0 0 5px rgba(10,127,66,0.3);
+}
+
+/* ================== Quantity Row ================== */
+.quantity-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-row input {
+    width: 60px;
+    padding: 5px 10px;
+    border: 1px solid var(--stockx-border);
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* ================== Buttons ================== */
+.button-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.buy-btn,
+.cart-btn {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.2s ease;
+}
+
+.buy-btn {
+    background-color: var(--stockx-green);
+    color: white;
+}
+
+.buy-btn:hover {
+    background-color: #066534;
+}
+
+.cart-btn {
+    background-color: var(--stockx-light);
+    border: 1px solid var(--stockx-dark);
+    color: var(--stockx-dark);
+}
+
+.cart-btn:hover {
+    background-color: var(--stockx-grey);
+}
+
+/* ================== Cart Page ================== */
+.cart-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cart-page h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.cart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--stockx-light);
+    border: 1px solid var(--stockx-border);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 12px var(--stockx-shadow);
+}
+
+.cart-image img {
+    width: 100px;
+    border-radius: 6px;
+}
+
+.cart-info {
+    flex: 1;
+    margin-left: 20px;
+}
+
+.cart-name {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.cart-size {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.cart-price {
+    font-size: 18px;
+    color: var(--stockx-green);
+    margin-bottom: 10px;
+}
+
+/* ================== Number Input ================== */
+.number-input {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.number-input input {
+    width: 50px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid var(--stockx-border);
+    border-radius: 4px;
+}
+
+.number-input button {
+    padding: 5px 10px;
+    background-color: var(--stockx-green);
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.number-input button:hover {
+    background-color: #066534;
+}
+
+/* ================== Remove Button ================== */
+.cart-item form button {
+    padding: 6px 12px;
+    background-color: #ff4d4d;
+    color: white;
+    border-radius: 4px;
+    border: none;
+    transition: 0.2s;
+}
+
+.cart-item form button:hover {
+    background-color: #e60000;
+}
+
+/* ================== Checkout ================== */
+.pay-btn-container {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.pay-btn-container h3 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.pay-btn {
+    background-color: var(--stockx-green);
+    color: white;
+    padding: 12px 28px;
+    font-size: 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.pay-btn:hover {
+    background-color: #066534;
+}
+
+/* ================== Related Products ================== */
+.related-products {
+    margin-top: 50px;
+}
+
+.related-products h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.related-item {
+    background-color: var(--stockx-light);
+    border: 1px solid var(--stockx-border);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+    transition: 0.2s ease;
+}
+
+.related-item:hover {
+    box-shadow: 0 6px 18px var(--stockx-shadow);
+}
+
+.related-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.related-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--stockx-dark);
+}
+
+.related-price {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--stockx-green);
+}
+
+/* ================== Responsive ================== */
+@media screen and (max-width: 900px) {
+    .product-page {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-image img {
+        width: 90%;
+    }
+
+    .product-info {
+        width: 90%;
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+}
+
+.nav-right .back-home {
+    font-size: 14px;
+    text-decoration: none;
+    color: #333;
+}
+
+.nav-right .back-home:hover {
+    text-decoration: underline;
+}
+
+/* ================== Empty Cart ================== */
+.empty-cart {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.empty-cart-icon {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+    stroke: #999;
+}
+
+.empty-cart p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.btn-continue {
+    display: inline-block;
+    padding: 12px 32px;
+    background-color: #27ae60;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-continue:hover {
+    background-color: #1e874b;
+    transform: translateY(-2px);
+}

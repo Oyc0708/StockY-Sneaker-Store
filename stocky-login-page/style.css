@@ -1,0 +1,204 @@
+/* ===== Reset & Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #111;
+  background: #f7f7f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== Container ===== */
+.container {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== Inputs & Buttons ===== */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  background: var(--stockx-green);
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #048c49;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--stockx-green);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Inline Links ===== */
+.inline-right {
+  text-align: right;
+  margin-top: -10px;
+  margin-bottom: 15px;
+}
+
+.linklike-btn {
+  background: transparent;
+  color: var(--stockx-green);
+  padding: 0;
+  width: auto;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.linklike-btn i { margin-right: 6px; }
+
+/* ===== FAQ Page ===== */
+.faq h3 {
+  margin-top: 1.2rem;
+  color: #111;
+}
+.faq p {
+  margin-bottom: 1rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* ===== Modal ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+}
+.modal-dialog {
+  position: relative;
+  background: #fff;
+  width: min(92vw, 420px);
+  border-radius: 16px;
+  padding: 20px 20px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  animation: pop .18s ease-out;
+}
+@keyframes pop {
+  from { transform: translateY(6px); opacity: .98; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  background: transparent;
+  color: #333;
+  font-size: 22px;
+  width: auto;
+}
+
+/* ===== Feedback & Alerts ===== */
+.form-error {
+  background: #ffe8e6;
+  color: #b83a2e;
+  border: 1px solid #f5c2be;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 8px 0 10px;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.success-banner {
+  background: #e7f8ef;
+  color: #067a44;
+  border: 1px solid #bfead3;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 12px 0 0;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.alt-help {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+.alt-help a { color: var(--stockx-green); }
+
+/* ===== Utilities ===== */
+.muted { color: #555; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+
+/* ===== Spinner ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+.btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,.6);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Theme Colors ===== */
+:root {
+  --stockx-green: #05a357;
+  --stockx-black: #111;
+}
